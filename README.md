@@ -1,22 +1,60 @@
-# Vue.js Web Application Example
+# 悦居物业报修系统（前端）
 
-This is a modern Vue.js 3 frontend application example that demonstrates a basic web application setup with Vite.
+基于 **Vue 3 + Vite + Element Plus** 的物业报修系统前端，支持 **业主 / 维修工 / 管理员** 三端业务与统计图表。
 
-## Project Description
+## 技术栈
+- **Vue 3**
+- **Vite**
+- **Element Plus**
+- **Vue Router**
+- **Pinia**
+- **Axios**
+- **ECharts**
 
-This project creates a responsive single-page application using Vue.js 3 and Vite. The application demonstrates Vue's component structure, reactivity system, and styling capabilities. The development server listens on port 3000 and provides hot module replacement for a smooth development experience.
+## 功能概览
+- **公共**：登录、注册、消息中心、权限路由守卫、顶部导航 + 左侧菜单布局
+- **业主端**：
+  - 报修创建（故障类型树、优先级、预约时间、图片上传）
+  - 我的报修（分页、筛选、取消工单）
+  - 报修详情（处理流程、评价入口）
+  - 提交评价（含图片上传）
+- **维修工端**：
+  - 待办工单列表（分页、状态筛选）
+  - 接单 / 开始维修 / 完成维修（含处理图片上传、材料记录）
+  - 工单详情（业主信息展示）
+- **管理员端**：
+  - 工单管理（分页、筛选、派单、详情）
+  - 用户管理（分页、搜索、新增、启用/禁用、删除）
+  - 公告管理（分页、筛选、新增、编辑、发布、详情）
+  - 数据统计（饼图/折线图/排行）
 
-## Environment
+## 接口与鉴权
+- **基础路径**：`/api`
+- **鉴权**：除登录/注册外，接口需 `Authorization: Bearer <token>`
+- **上传**：`POST /api/files/upload`（multipart/form-data，字段名 `file`）
+- **删除文件**：`DELETE /api/files?url=...`
 
-This project runs on a Debian 12 system with Node.js and Vue.js 3.4.29, which is pre-configured in the Devbox environment. You don't need to worry about setting up Node.js, npm, or Vue dependencies yourself. The development environment includes all necessary tools for building and running Vue applications, including Vite for fast development and optimized builds. If you need to make adjustments to match your specific requirements, you can modify the configuration files accordingly.
+接口文档见：`docs/API接口文档.md`
 
-## Project Execution
+## 后端仓库
+- Spring Boot 后端：https://github.com/jike456/yueju-property-repair
 
-**Development mode:** For normal development environment, simply enter Devbox and run `bash entrypoint.sh` in the terminal. This will start the Vite development server with hot-reload enabled.
+## 本地启动
+```bash
+npm install
+npm run dev
+```
 
-**Production mode:** After release, the project will be automatically packaged into a Docker image and deployed according to the `entrypoint.sh` script with production parameters (run `bash entrypoint.sh production`). This will build optimized static files and serve them using Vite's preview server.
+默认端口：`3000`（见 `vite.config.js`）
 
+## 构建与预览
+```bash
+npm run build
+npm run preview
+```
 
-DevBox: Code. Build. Deploy. We've Got the Rest.
-
-With DevBox, you can focus entirely on writing great code while we handle the infrastructure, scaling, and deployment. Seamless development from start to production. 
+## 目录结构（简要）
+- `src/api/`：接口封装（users/orders/announcements/statistics/files/upload 等）
+- `src/utils/request.js`：Axios 统一封装（自动加 token、统一处理 code/msg/data）
+- `src/views/`：页面（auth / owner / repairman / admin / common）
+- `src/layouts/MainLayout.vue`：三端统一布局
